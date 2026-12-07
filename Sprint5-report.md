@@ -1,7 +1,6 @@
 # Red Roulette: Sprint 5 report
 
 **CS 457 | Andrew Barton:** 
-**Capture:** [sprint_5_degraded_network.pcap](sprint_5_degraded_network.pcap)
 
 ## Part A: Impairment & Stateful Reconnection Testing
 
@@ -10,28 +9,20 @@
 - Link: router Gi0/3 ↔ server eth0; both clients connect by hostname to the game server on 45700.
 - Assignment settings: **250 ms RTT, 20 ms jitter, 10% packet loss**. 
 
-[Link Impairment Configuration](link)
+[Link Impairment Configuration](https://github.com/cobaltstag/Term-Project/blob/main/images/link%20impairment.png?raw=true)
 
 ### A2. Annotated Wireshark evidence from the submitted PCAP
 
-[TCP Retransmission Evidence](link)
+[TCP Retransmission Evidence](https://github.com/cobaltstag/Term-Project/blob/main/images/Retrans%20Evidence.png?raw=true)
 
-| Retransmission | [Image, stream, frames, sequence numbers] | Which sequence range was sent again, and the delay between transmissions. |
+[Dup Ack Evidence](https://github.com/cobaltstag/Term-Project/blob/main/images/Dup%20Ack.png?raw=true)
 
-[Dup Ack Evidence](link)
+[TCP Out of Order Evidence](https://github.com/cobaltstag/Term-Project/blob/main/images/TCP%20Out%20of%20Order.png?raw=true)
 
-| Duplicate ACKs and out-of-order delivery | [Image, repeated ACK number, gap and out-of-order frame] | Which bytes the receiver was still waiting for. |
-
-[RTT/Delay Evidence](link)
-
-| Timeout and RTT/delay | [Image, deltas or RTT sample, frame numbers] | What you measured and whether the evidence supports a TCP timeout, an application heartbeat timeout, or only increased delay. |
-
-
-If an indicator is absent, collect another gameplay take under the required settings before giving up. If it's still absent, state that plainly. The clean trace can support a comparison, but the required raw PCAP and the annotations must come from the degraded run.
 
 ### A3. Abrupt loss, state retained, and reconnection
 
-[Disconnect/Reconnect Evidence](link)
+[Disconnect/Reconnect Evidence](https://github.com/cobaltstag/Term-Project/blob/main/images/Disconnection%20Wireshark%20Evidence.png?raw=true)
 
 1. **Client and server output:** Client 2 exited due to the link between the client and the router being disconnected. This caused the heartbeat timeout within the program to trigger an internal countdown for how long Client 1 is allowed to remain disconnected before the session terminates and they forfeit due to poor connection quality. Client 2 was notified by the server of the other player's connection difficulty and the link was repaired. Once the link was repaired, Client 2 declared their interest in continuing from where they left off, and once the connection was re-established the session continued from where it left off with no break or conflict in game state.
 2. **Grace period and state:** For the timeout, the server must go without an appropriate PONG response from it's heartbeat check for 10 seconds before initiating the connection grace period. That grace period lasts 30 seconds from detection, so the client has 30 seconds to reconnect from being informed by the server that it has lost it's connection.
@@ -67,10 +58,8 @@ If an indicator is absent, collect another gameplay take under the required sett
 
 1. Console Evidence Screenshots:
 
-[R0 Interface Brief](link)
-[R0 DHCP Brief](link)
-[Server Configuration](link)
-[Client 1 Configuration](link)
-[Client 2 Configuration](link)
-[TCP Retransmission Evidence](link)
-[TCP Retransmission Evidence](link) 
+[R0 Interface Brief](https://github.com/cobaltstag/Term-Project/blob/main/images/R0_IP_Interface_brief.png?raw=true)
+[R0 DHCP Brief](https://github.com/cobaltstag/Term-Project/blob/main/images/R0_DHCP.png?raw=true)
+[Server Configuration](https://github.com/cobaltstag/Term-Project/blob/main/images/server_config.png?raw=true)
+[Client 1 Configuration](https://github.com/cobaltstag/Term-Project/blob/main/images/client1_config.png?raw=true)
+[Client 2 Configuration](https://github.com/cobaltstag/Term-Project/blob/main/images/client2_config.png?raw=true)
